@@ -3,10 +3,10 @@ const layout = 'https://www.keyboard-layout-editor.com/#/gists/'
 const projects = [
   {
     id: 'split', name: 'Split Flat', keys: '44', layout: 'Split', controller: '2 × Pro Micro',
-    intro: 'My handwired split keyboard. Two independent halves, staggered columns and four keys under each thumb.',
+    intro: 'My handwired split keyboard. A trackpad sits between the two halves, with a dial under my right thumb.',
     repo: 'mvaneijgen_split_flat',
     story: [
-      'I split the board down the middle so I could move each half independently. Each hand gets three rows of six keys and a fan of four thumb keys. The taller middle columns follow the reach of my fingers.',
+      'I split the board down the middle so I could move each half independently. Each hand gets three rows of six keys. The original layout has four thumb positions per side. In the setup pictured here, a large dial takes one of those spots on the right. The taller middle columns follow the reach of my fingers.',
       'Each Pro Micro scans a 4 × 6 matrix. That leaves two positions unused on each half. The controllers talk over a serial connection through the TRRS cable.',
       'I hold a thumb key to put 1 through 0 across the top row. Holding A, S, D or F gives me Control, Option, Command or Shift. My other hand has the same modifiers in reverse order.'
     ],
@@ -14,7 +14,8 @@ const projects = [
       'Keyboard layout': layout + 'b696cb87b4e10608d2374c7b42fde7b5',
       'Dual encoder firmware variant': github + 'mvaneijgen_split_keyboard'
     },
-    photo: 'split-wiring', caption: 'Both halves open, with the Pro Micros and TRRS jacks wired up.'
+    caption: 'Split Flat with the trackpad between the two halves and the black thumb dial on the right.',
+    wiring: 'Both halves open, with the Pro Micros and TRRS jacks wired up.'
   },
   {
     id: 'small', name: 'Small 40%', keys: '44', layout: '40%', controller: 'Pro Micro',
@@ -30,12 +31,14 @@ const projects = [
       'Vial matrix layout': layout + 'da68f9a6c8f91fdf01563a396de22065',
       'Early firmware': github + '40_keyboard'
     },
-    photo: 'small-wiring', caption: 'The underside of my 40%. Blue wires connect the columns, bare diode legs form the rows.'
+    caption: 'Small 40% with turquoise modifiers and two blank spacebars.',
+    wiring: 'The underside of my 40%. Blue wires connect the columns, bare diode legs form the rows.'
   },
   {
     id: 'sixty', name: 'Custom 60%', keys: '68', layout: '60%', controller: 'Pro Micro',
     intro: 'A compact board with a full number row, dedicated arrows and a column of media keys down the right.',
     repo: 'mvaneijgen_60_layout',
+    caption: 'The legends on my 60% face me. From above, the keys look blank.',
     story: [
       'I kept the number row on this one. The four keys at the far right mute, play or pause, and change the volume. The arrow keys fit around the bottom corner.',
       'The switches occupy 68 positions in a 5 × 15 matrix. I use five layers for typing, symbols, controls, gaming and reset. The gaming layer lets me hold letter keys without triggering home row modifiers.',
@@ -49,6 +52,7 @@ const projects = [
   {
     id: 'mini', name: 'Mini Numpad', keys: '9 + dial', layout: '3 × 3', controller: 'Pro Micro',
     intro: 'Nine number keys and a rotary encoder. A press on the dial changes what happens when I turn it.',
+    caption: 'The turquoise Return cap sits on the 9 switch. This photo shows the bare encoder shaft. The illustration adds a walnut knob.',
     repo: 'mvaneijgen_mini_numpad_rotary_encoder', branch: 'main',
     story: [
       'I put 7, 8 and 9 at the top and 1, 2 and 3 at the bottom. Where a zero might normally sit, I fitted a rotary encoder with a push switch.',
@@ -79,6 +83,21 @@ const projects = [
 
 const $ = selector => document.querySelector(selector)
 const number = n => String(n).padStart(2, '0')
+const theme = $('#theme')
+const root = document.documentElement
+function updateTheme() {
+  const light = root.dataset.theme === 'light'
+  theme.title = light ? 'Switch to dark mode' : 'Switch to light mode'
+  theme.setAttribute('aria-label', theme.title)
+  $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim()
+}
+theme.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'
+  updateTheme()
+  try { localStorage.setItem('keyboard.theme', root.dataset.theme) } catch {}
+}
+updateTheme()
+
 const choices = $('#choices')
 const dialog = $('dialog')
 let current = 0
@@ -87,20 +106,36 @@ let overhead = false
 function showView() {
   const project = projects[current]
   $('#render').src = 'assets/' + project.id + (overhead ? '-top' : '') + '.webp'
-  $('#render').alt = project.name + (overhead ? ' from above' : ' in perspective') + ', 3D illustration'
+  $('#render').alt = project.name + (overhead ? ' from above' : ' in perspective') + (project.id === 'mini' ? ' with a walnut knob' : '') + ', 3D illustration'
   $('#angle span').textContent = overhead ? 'Angled view' : 'Top view'
 }
+
+function showPhoto(wiring = false) {
+  const project = projects[current]
+  const suffix = project.design ? 'top' : wiring ? 'wiring' : 'photo'
+  const caption = project.design ? 'Concept illustration. Hardware and wiring still to be tested.'
+    : wiring ? project.wiring : project.caption
+  $('#photo').src = `assets/${project.id}-${suffix}.webp`
+  $('#photo').alt = caption
+  $('#caption').textContent = caption
+  $('#photo-choices').hidden = !project.wiring
+  $('#finished').setAttribute('aria-pressed', !wiring)
+  $('#wiring').setAttribute('aria-pressed', wiring)
+}
+$('#finished').onclick = () => showPhoto()
+$('#wiring').onclick = () => showPhoto(true)
 
 function select(index, fromPicker = false) {
   current = (index + projects.length) % projects.length
   const p = projects[current]
   const repo = github + p.repo
+  $('#build-photo').hidden = !!p.design
   const status = p.design ? 'In design' : 'Built'
   $('#counter').textContent = 'Keyboard ' + number(current + 1) + ' / ' + number(projects.length)
   $('#status').textContent = status
   $('#status').classList.toggle('planned', !!p.design)
   $('#name').textContent = p.name
-  $('#name').classList.toggle('long', p.name.length >= 9)
+  $('#name').classList.toggle('long', p.id !== 'split' && p.name.length >= 9)
   $('#description').textContent = p.intro
   $('#specs').innerHTML = [['Keys', p.keys], ['Layout', p.layout], ['Controller', p.controller]]
     .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')
@@ -117,9 +152,7 @@ function select(index, fromPicker = false) {
     { 'QMK keymap': repo + '/blob/' + (p.branch || 'master') + '/keymaps/default/keymap.c' }
   $('#resources').innerHTML = Object.entries({...links, ...p.links})
     .map(([label, url]) => `<a href="${url}">${label}</a>`).join('')
-  $('#photo').src = $('#detail-photo').href = 'assets/' + (p.photo || p.id + '-top') + '.webp'
-  $('#photo').alt = p.caption || p.name + ' illustrated layout'
-  $('#caption').textContent = p.caption || (p.design ? 'Concept illustration. Hardware and wiring still to be tested.' : 'Illustrated layout. Keycap colors and legends are representative.')
+  showPhoto()
   const active = choices.children[current]
   for (const button of choices.children) button.setAttribute('aria-pressed', button === active)
   if (fromPicker) {
@@ -128,6 +161,7 @@ function select(index, fromPicker = false) {
     url.searchParams.set('board', p.id)
     url.hash = ''
     history.replaceState(null, '', url)
+    updateNavigation()
     if ($('.hero').getBoundingClientRect().top < -80) $('.gallery').scrollIntoView()
   }
 }
@@ -150,12 +184,20 @@ choices.onkeydown = event => {
   choices.children[current].focus({preventScroll: true})
 }
 $('#angle').onclick = () => { overhead = !overhead; showView() }
-$('#enlarge').onclick = () => {
-  dialog.querySelector('img').src = $('#render').src
-  dialog.querySelector('img').alt = $('#render').alt
-  dialog.querySelector('p').textContent = projects[current].name + ' · 3D illustration'
+function enlarge(image, label) {
+  const preview = dialog.querySelector('img')
+  preview.src = image.src
+  preview.alt = image.alt
+  preview.classList.toggle('illustration', image.id === 'render')
+  dialog.querySelector('p').textContent = label
   dialog.showModal()
 }
+$('#enlarge').onclick = () => enlarge($('#render'), projects[current].name + ' · 3D illustration')
+$('#build-photo').onclick = () => {
+  showPhoto()
+  enlarge($('#photo'), $('#caption').textContent)
+}
+$('#detail-photo').onclick = () => enlarge($('#photo'), $('#caption').textContent)
 dialog.onclick = event => { if (event.target === dialog) dialog.close() }
 function updateNavigation() {
   for (const link of document.querySelectorAll('nav a')) {

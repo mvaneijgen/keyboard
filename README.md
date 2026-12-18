@@ -8,7 +8,7 @@ Run `python3 -m http.server 8144 --bind 127.0.0.1` from this folder. Open [local
 
 ## Projects
 
-Edit the project records in [collection.js](collection.js). Each entry has a matching pair of WebP illustrations in `assets`. The renders illustrate the layout and use representative colors, keycaps and cases. The wiring photos come from the [Split Flat](https://github.com/mvaneijgen/mvaneijgen_split_flat) and [Small 40%](https://github.com/mvaneijgen/mvaneijgen_small_40) READMEs. The 60% companion numpad and split encoder variant are linked from their parent projects. Cosmos is a design in progress.
+Edit the project records in [collection.js](collection.js). Each entry has a matching pair of WebP illustrations in `assets`. The renders follow the four finished builds, with a walnut knob added to the Mini Numpad illustration. Each Photo button opens the corresponding build photo. The site defaults to dark mode and remembers the theme locally. The wiring photos come from the [Split Flat](https://github.com/mvaneijgen/mvaneijgen_split_flat) and [Small 40%](https://github.com/mvaneijgen/mvaneijgen_small_40) READMEs. The 60% companion numpad and split encoder variant are linked from their parent projects. Cosmos is a design in progress.
 
 ## Generator
 

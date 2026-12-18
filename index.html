@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Custom keyboards by Mitchel van Eijgen</title>
   <meta name="description" content="Explore my handwired mechanical keyboards, from a nine-key numpad to a split keyboard. See the wiring, firmware and tools, or generate QMK combos.">
-  <meta name="theme-color" content="#f8f8f5">
+  <meta name="theme-color" content="#121315">
+  <script>
+    try {
+      if (localStorage.getItem('keyboard.theme') === 'light') document.documentElement.dataset.theme = 'light'
+    } catch {}
+  </script>
   <link rel="icon" href="mark.svg">
   <link rel="canonical" href="https://keyboard.mvaneijgen.nl/">
   <link rel="preload" href="assets/sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,7 +36,13 @@
       <a href="#tools">Tools</a>
       <a href="#generator">Combo generator<svg><use href="#external"/></svg></a>
     </nav>
-    <a class="profile" href="https://github.com/mvaneijgen" aria-label="Mitchel on GitHub"><svg><use href="#github"/></svg></a>
+    <div class="utilities">
+      <button id="theme" type="button" aria-label="Switch to light mode">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+      </button>
+      <a class="profile" href="https://github.com/mvaneijgen" aria-label="Mitchel on GitHub"><svg><use href="#github"/></svg></a>
+    </div>
   </header>
 
   <main>
@@ -40,7 +51,7 @@
         <div class="intro">
           <div class="meta"><span id="counter">Keyboard 01 / 05</span><i></i><span id="status">Built</span></div>
           <h1 id="name" aria-live="polite">Split Flat</h1>
-          <p id="description">My handwired split keyboard. Two independent halves, staggered columns and four keys under each thumb.</p>
+          <p id="description">My handwired split keyboard. A trackpad sits between the two halves, with a dial under my right thumb.</p>
           <dl id="specs"></dl>
           <div class="actions">
             <a class="button" href="#details"><span id="cta">Build details</span><svg class="down"><use href="#arrow"/></svg></a>
@@ -52,7 +63,13 @@
             <img id="render" src="assets/split.webp" fetchpriority="high" alt="Split Flat keyboard illustration">
             <span class="circle"><svg><use href="#expand"/></svg></span>
           </button>
-          <button id="angle"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Top view</span></button>
+          <div class="views">
+            <button id="build-photo" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+              Photo
+            </button>
+            <button id="angle"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Top view</span></button>
+          </div>
         </div>
       </div>
       <div class="collection-heading">
@@ -74,7 +91,11 @@
         <div id="resources" class="links"></div>
       </div>
       <figure>
-        <a id="detail-photo"><img loading="lazy" id="photo" alt=""></a>
+        <div id="photo-choices" role="group" aria-label="Build photos" hidden>
+          <button type="button" id="finished">Finished build</button>
+          <button type="button" id="wiring">Wiring</button>
+        </div>
+        <button id="detail-photo" aria-haspopup="dialog"><img loading="lazy" id="photo" alt=""></button>
         <figcaption id="caption"></figcaption>
       </figure>
     </section>
@@ -131,8 +152,8 @@
   </main>
   <footer class="wrap">
     <maker-credit project="Keyboards" reason="I wanted to see how few keys I could get away with. That led me from printing switch plates and soldering diodes to writing my own QMK layouts."><a href="https://mvaneijgen.nl/">Mitchel van Eijgen</a></maker-credit>
-    <span>Version 1.0</span><a href="#collection">Back to top ↑</a>
+    <span>Version 1.1</span><a href="#collection">Back to top ↑</a>
   </footer>
-  <dialog aria-label="Keyboard illustration"><form method="dialog"><button class="circle" aria-label="Close illustration"><svg><use href="#close"/></svg></button></form><img alt=""><p></p></dialog>
+  <dialog aria-labelledby="preview-title"><form method="dialog"><button class="circle" aria-label="Close preview"><svg><use href="#close"/></svg></button></form><img alt=""><p id="preview-title"></p></dialog>
 </body>
 </html>
