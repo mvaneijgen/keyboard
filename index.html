@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom keyboards by Mitchel van Eijgen</title>
+  <meta name="description" content="Explore my handwired mechanical keyboards, from a nine-key numpad to a split keyboard. See the wiring, firmware and tools, or generate QMK combos.">
+  <meta name="theme-color" content="#f8f8f5">
+  <link rel="icon" href="mark.svg">
+  <link rel="canonical" href="https://keyboard.mvaneijgen.nl/">
+  <link rel="preload" href="assets/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="collection.js"></script>
+  <script defer src="keycodes.js"></script>
+  <script defer src="generator.js"></script>
+  <script async src="https://mvaneijgen.nl/credits/maker-credit.js?v=2"></script>
+</head>
+<body id="collection">
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.17c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#collection"><img src="mark.svg" width="36" height="36" alt="">Keyboards</a>
+    <nav aria-label="Main">
+      <a href="#collection" aria-current="location">Collection</a>
+      <a href="#process">Build process</a>
+      <a href="#tools">Tools</a>
+      <a href="#generator">Combo generator<svg><use href="#external"/></svg></a>
+    </nav>
+    <a class="profile" href="https://github.com/mvaneijgen" aria-label="Mitchel on GitHub"><svg><use href="#github"/></svg></a>
+  </header>
+
+  <main>
+    <section class="wrap gallery" aria-label="Keyboard collection">
+      <div class="hero">
+        <div class="intro">
+          <div class="meta"><span id="counter">Keyboard 01 / 05</span><i></i><span id="status">Built</span></div>
+          <h1 id="name" aria-live="polite">Split Flat</h1>
+          <p id="description">My handwired split keyboard. Two independent halves, staggered columns and four keys under each thumb.</p>
+          <dl id="specs"></dl>
+          <div class="actions">
+            <a class="button" href="#details"><span id="cta">Build details</span><svg class="down"><use href="#arrow"/></svg></a>
+            <a id="source" href="https://github.com/mvaneijgen/mvaneijgen_split_flat"><svg><use href="#github"/></svg><span>GitHub</span><svg class="external"><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <div class="stage">
+          <button id="enlarge" aria-label="Enlarge keyboard illustration" aria-haspopup="dialog">
+            <img id="render" src="assets/split.webp" fetchpriority="high" alt="Split Flat keyboard illustration">
+            <span class="circle"><svg><use href="#expand"/></svg></span>
+          </button>
+          <button id="angle"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Top view</span></button>
+        </div>
+      </div>
+      <div class="collection-heading">
+        <h2>All keyboards</h2>
+        <div class="step">
+          <button class="circle" id="prev" aria-label="Previous keyboard"><svg class="back"><use href="#arrow"/></svg></button>
+          <button class="circle" id="next" aria-label="Next keyboard"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div id="choices" role="group" aria-label="Select keyboard"></div>
+      <noscript>Enable JavaScript to switch keyboards, read individual build details and generate combos.</noscript>
+    </section>
+
+    <section class="wrap section" id="details" aria-labelledby="detail-heading">
+      <div>
+        <div class="meta" id="detail-label"></div>
+        <h2 id="detail-heading"></h2>
+        <div id="story"></div>
+        <div id="resources" class="links"></div>
+      </div>
+      <figure>
+        <a id="detail-photo"><img loading="lazy" id="photo" alt=""></a>
+        <figcaption id="caption"></figcaption>
+      </figure>
+    </section>
+    <section class="wrap section" id="process">
+      <div>
+        <div class="meta">Build process</div>
+        <h2>How I build them</h2>
+        <p>Every keyboard starts with the same question. Which keys do I actually need under my fingers?</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Draw the layout</h3><p>I sketch the rows in Keyboard Layout Editor and check the spacing in KL3V. Moving a key is still cheap at this point. Once I’m happy, I export the layout data.</p></li>
+        <li><h3>Print the plate</h3><p>I use Swill’s plate builder with MX cutouts and Cherry stabilizers, then take the DXF into Fusion. I leave a 1.4 mm lip for the switch clips on a 5 mm plate.</p><p>One 3.4 mm hole in my drawing came out at 2.8 mm. Now I test small holes on a scrap print first.</p></li>
+        <li><h3>Wire the matrix</h3><p>I clip the switches into the plate and solder a 1N4148 diode to each switch. The diode legs join into rows. Insulated wires run down the columns. Each row and column gets a pin on the Pro Micro.</p></li>
+        <li><h3>Flash and test</h3><p>I match the pins and diode direction in QMK, then write the layers in <code>keymap.c</code>. After flashing the controller, I test every switch before closing the case.</p></li>
+      </ol>
+    </section>
+    <section class="wrap section" id="tools">
+      <div><div class="meta">Tools</div><h2>On my workbench</h2><p>Wire strippers, a soldering iron, solder braid and a 3D printer handle the physical work. These are the browser tabs I keep coming back to.</p></div>
+      <div class="links tool-list">
+        <a href="https://www.keyboard-layout-editor.com/">Keyboard Layout Editor <span>Layout</span></a>
+        <a href="https://eswai.github.io/KL3V/kl3v.html">KL3V <span>3D preview</span></a>
+        <a href="http://builder.swillkb.com/">Swill Plate Builder <span>Plate DXF</span></a>
+        <a href="https://www.autodesk.com/products/fusion-360/overview">Autodesk Fusion <span>Case design</span></a>
+        <a href="https://docs.qmk.fm/hand_wire">QMK hand wiring guide <span>Matrix</span></a>
+        <a href="https://github.com/qmk/qmk_toolbox">QMK Toolbox <span>Flashing</span></a>
+        <a href="https://get.vial.today/">Vial <span>Live remapping</span></a>
+        <a href="https://keyboard-test.space/">Keyboard Test <span>Switch testing</span></a>
+        <a href="https://pypi.org/project/keymapviz/">keymapviz <span>Layer diagrams</span></a>
+        <a href="https://ryanis.cool/cosmos/">Cosmos <span>Ergonomic design</span></a>
+      </div>
+    </section>
+    <section class="wrap section" id="generator">
+      <div><div class="meta">QMK</div><h2>Combo generator</h2>
+        <p>Press two or more keys together to send a different key. On a small board, that’s one way to get Escape without giving it a switch of its own.</p>
+        <p>Enter 2–9 basic QMK keycodes separated by spaces or commas, then set the output. Your browser saves the combos locally.</p>
+        <p>Add <code>COMBO_ENABLE = yes</code> to <code>rules.mk</code>. Paste the generated definitions into <code>keymap.c</code> after the QMK include, then compile and flash.</p>
+        <div class="links">
+          <a href="https://docs.qmk.fm/keycodes_basic">Basic keycodes</a>
+          <a href="https://docs.qmk.fm/features/combo">QMK combo guide</a>
+          <a href="https://codepen.io/mvaneijgen/full/LYEVQXp">Original CodePen</a>
+          <a href="https://github.com/mvaneijgen/keyboard/blob/main/generator.js">Generator source on GitHub</a>
+        </div>
+      </div>
+      <div class="editor">
+        <div id="rows"></div>
+        <button id="add">+ Add combo</button>
+        <p role="status" id="message"></p>
+        <div class="code">
+          <div><span>keymap.c</span><button id="copy">Copy code</button></div>
+          <pre><code id="result"></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <maker-credit project="Keyboards" reason="I wanted to see how few keys I could get away with. That led me from printing switch plates and soldering diodes to writing my own QMK layouts."><a href="https://mvaneijgen.nl/">Mitchel van Eijgen</a></maker-credit>
+    <span>Version 1.0</span><a href="#collection">Back to top ↑</a>
+  </footer>
+  <dialog aria-label="Keyboard illustration"><form method="dialog"><button class="circle" aria-label="Close illustration"><svg><use href="#close"/></svg></button></form><img alt=""><p></p></dialog>
+</body>
+</html>

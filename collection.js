@@ -1,0 +1,167 @@
+const github = 'https://github.com/mvaneijgen/'
+const layout = 'https://www.keyboard-layout-editor.com/#/gists/'
+const projects = [
+  {
+    id: 'split', name: 'Split Flat', keys: '44', layout: 'Split', controller: '2 × Pro Micro',
+    intro: 'My handwired split keyboard. Two independent halves, staggered columns and four keys under each thumb.',
+    repo: 'mvaneijgen_split_flat',
+    story: [
+      'I split the board down the middle so I could move each half independently. Each hand gets three rows of six keys and a fan of four thumb keys. The taller middle columns follow the reach of my fingers.',
+      'Each Pro Micro scans a 4 × 6 matrix. That leaves two positions unused on each half. The controllers talk over a serial connection through the TRRS cable.',
+      'I hold a thumb key to put 1 through 0 across the top row. Holding A, S, D or F gives me Control, Option, Command or Shift. My other hand has the same modifiers in reverse order.'
+    ],
+    links: {
+      'Keyboard layout': layout + 'b696cb87b4e10608d2374c7b42fde7b5',
+      'Dual encoder firmware variant': github + 'mvaneijgen_split_keyboard'
+    },
+    photo: 'split-wiring', caption: 'Both halves open, with the Pro Micros and TRRS jacks wired up.'
+  },
+  {
+    id: 'small', name: 'Small 40%', keys: '44', layout: '40%', controller: 'Pro Micro',
+    intro: 'Four rows, a split spacebar and no number row. I put numbers and symbols on a layer I can reach with my thumb.',
+    repo: 'mvaneijgen_small_40',
+    story: [
+      'I printed a plate for 44 switches and handwired them into a 4 × 12 matrix. The wide keys on the bottom row need stabilizers. You can see the red inserts for them in the wiring photo.',
+      'I gave the two wide keys different jobs. The right one is Space. Tap the left one for Enter or hold it to turn the top row into numbers.',
+      'I also used QMK Tap Dance for three shortcuts I use all day. A single tap on X, C or V types the letter. A double tap cuts, copies or pastes on macOS.'
+    ],
+    links: {
+      'Keyboard layout': layout + 'f41a3ca038961ca729d600bb026b0529',
+      'Vial matrix layout': layout + 'da68f9a6c8f91fdf01563a396de22065',
+      'Early firmware': github + '40_keyboard'
+    },
+    photo: 'small-wiring', caption: 'The underside of my 40%. Blue wires connect the columns, bare diode legs form the rows.'
+  },
+  {
+    id: 'sixty', name: 'Custom 60%', keys: '68', layout: '60%', controller: 'Pro Micro',
+    intro: 'A compact board with a full number row, dedicated arrows and a column of media keys down the right.',
+    repo: 'mvaneijgen_60_layout',
+    story: [
+      'I kept the number row on this one. The four keys at the far right mute, play or pause, and change the volume. The arrow keys fit around the bottom corner.',
+      'The switches occupy 68 positions in a 5 × 15 matrix. I use five layers for typing, symbols, controls, gaming and reset. The gaming layer lets me hold letter keys without triggering home row modifiers.',
+      'I also made a separate numpad to go with this build. Its second set of legends shows how the same keys double as a small gaming pad.'
+    ],
+    links: {
+      'Companion numpad layout': layout + '402be2e06a8f2562e017f718c4017672',
+      'Numpad Split repository': github + 'mvaneijgen_numpad_split'
+    }
+  },
+  {
+    id: 'mini', name: 'Mini Numpad', keys: '9 + dial', layout: '3 × 3', controller: 'Pro Micro',
+    intro: 'Nine number keys and a rotary encoder. A press on the dial changes what happens when I turn it.',
+    repo: 'mvaneijgen_mini_numpad_rotary_encoder', branch: 'main',
+    story: [
+      'I put 7, 8 and 9 at the top and 1, 2 and 3 at the bottom. Where a zero might normally sit, I fitted a rotary encoder with a push switch.',
+      'The switch takes one more position in the 4 × 3 matrix. Turning the dial uses two separate pins. Pressing it cycles through four layers. The first pair controls volume and the second pair scrolls.',
+      'I included a Vial keymap alongside the default QMK one so I can change assignments without rebuilding the firmware every time.'
+    ],
+    links: {
+      'Keyboard layout': layout + 'c6bb388fac1aabdb0979386ac0f6c825',
+      'Vial keymap': github + 'mvaneijgen_mini_numpad_rotary_encoder/tree/main/keymaps/vial'
+    }
+  },
+  {
+    id: 'cosmos', name: 'Cosmos 36', keys: '36', layout: 'Split', controller: 'RP2040',
+    intro: 'My next split design pairs a left-hand dial with a 40 mm trackpad on the right. It’s still on the drawing board.',
+    design: 'https://ryanis.cool/cosmos/beta#cm:CnUKDxIFEJBBIBMSAiAAEgA4MQoPEgUQkE0gExICIAASADgdChcSBRCQWSATEgIgABIDELAvOAlAgPC8AgoSEgUQkGUgExICIAASAxCwOzgKChUSBRCQcSATEgIgABIAOB5AgIaKgAUYAEDohaCu8FVI3PCioAEKggEKFxITEMCAAkCAgJgCSMKZoJWQvAFQQzgICh0SFwiAgAQQQECb2obYGEjCmaCVkLwBUIYBMBdQOgoVEhAQQECAgCBI0JWA3ZD1A1ALUJ4CChQSEBBAQICA+AFI5pn8p5ALUFdQfxgCIgoIyAEQyAEYACAAQMuL/J/QMUitkdyNwZMGCmQKFxITEMCAAkCAgJgCSMKZnJWgvAFQQzgHChUSEBBAQICAIEjQlfzcoPUDUAtQnQIKFRIQEEBAgID4AUjmmYCsoAtQV1CAARgDIgoIyAEQyAEYACAAQMyL/J/QMUitkeCNsZMGEAIiBgjDARDDATgCaACCAQIEAg==',
+    story: [
+      'I haven’t built Cosmos yet. I’m taking the Split Flat down to three rows of five keys and three thumb keys per hand. The aim is to move the pointer without reaching for a mouse.',
+      'I explored a trackball, a TrackPoint and a few trackpad shapes. The current wiring plan pairs a 40 mm Cirque trackpad with an EC11 encoder.',
+      'I plan to use one RP2040 in the right half. A 12-wire cable would carry the left matrix and encoder signals across. Thumb reach, encoder direction and the cable routing still need a physical test.'
+    ],
+    links: {
+      'Early layout on GitHub': 'https://gist.github.com/mvaneijgen/e997847d594bb0e99f8a4f6d51d23349',
+      'Open the layout in KLE': layout + 'e997847d594bb0e99f8a4f6d51d23349',
+      'Cosmos designer': 'https://ryanis.cool/cosmos/'
+    }
+  }
+]
+
+const $ = selector => document.querySelector(selector)
+const number = n => String(n).padStart(2, '0')
+const choices = $('#choices')
+const dialog = $('dialog')
+let current = 0
+let overhead = false
+
+function showView() {
+  const project = projects[current]
+  $('#render').src = 'assets/' + project.id + (overhead ? '-top' : '') + '.webp'
+  $('#render').alt = project.name + (overhead ? ' from above' : ' in perspective') + ', 3D illustration'
+  $('#angle span').textContent = overhead ? 'Angled view' : 'Top view'
+}
+
+function select(index, fromPicker = false) {
+  current = (index + projects.length) % projects.length
+  const p = projects[current]
+  const repo = github + p.repo
+  const status = p.design ? 'In design' : 'Built'
+  $('#counter').textContent = 'Keyboard ' + number(current + 1) + ' / ' + number(projects.length)
+  $('#status').textContent = status
+  $('#status').classList.toggle('planned', !!p.design)
+  $('#name').textContent = p.name
+  $('#name').classList.toggle('long', p.name.length >= 9)
+  $('#description').textContent = p.intro
+  $('#specs').innerHTML = [['Keys', p.keys], ['Layout', p.layout], ['Controller', p.controller]]
+    .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')
+  $('#source').href = p.design || repo
+  $('#source span').textContent = p.design ? 'Cosmos' : 'GitHub'
+  $('#source svg').style.display = p.design ? 'none' : ''
+  $('#cta').textContent = p.design ? 'Design details' : 'Build details'
+  showView()
+
+  $('#detail-label').textContent = p.design ? 'Design notes · Unbuilt' : 'Build notes · ' + (p.id === "mini" ? "9 keys + dial" : p.keys + " keys")
+  $('#detail-heading').textContent = p.name
+  $('#story').innerHTML = p.story.map(text => `<p>${text}</p>`).join('')
+  const links = p.design ? { 'Cosmos design revision 5': p.design } :
+    { 'QMK keymap': repo + '/blob/' + (p.branch || 'master') + '/keymaps/default/keymap.c' }
+  $('#resources').innerHTML = Object.entries({...links, ...p.links})
+    .map(([label, url]) => `<a href="${url}">${label}</a>`).join('')
+  $('#photo').src = $('#detail-photo').href = 'assets/' + (p.photo || p.id + '-top') + '.webp'
+  $('#photo').alt = p.caption || p.name + ' illustrated layout'
+  $('#caption').textContent = p.caption || (p.design ? 'Concept illustration. Hardware and wiring still to be tested.' : 'Illustrated layout. Keycap colors and legends are representative.')
+  const active = choices.children[current]
+  for (const button of choices.children) button.setAttribute('aria-pressed', button === active)
+  if (fromPicker) {
+    choices.scrollLeft = active.offsetLeft - (choices.clientWidth - active.offsetWidth) / 2
+    const url = new URL(location.href)
+    url.searchParams.set('board', p.id)
+    url.hash = ''
+    history.replaceState(null, '', url)
+    if ($('.hero').getBoundingClientRect().top < -80) $('.gallery').scrollIntoView()
+  }
+}
+
+projects.forEach((project, index) => {
+  const button = document.createElement('button')
+  button.innerHTML = `<img alt="" src="assets/${project.id}-top.webp"><span>${project.name}</span>`
+  if (project.design) button.insertAdjacentHTML('beforeend', '<small>In design</small>')
+  button.onclick = () => select(index, true)
+  choices.append(button)
+})
+const board = new URLSearchParams(location.search).get('board')
+select(Math.max(0, projects.findIndex(p => p.id === board)))
+$('#prev').onclick = () => select(current - 1, true)
+$('#next').onclick = () => select(current + 1, true)
+choices.onkeydown = event => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+  event.preventDefault()
+  select(current + (event.key === 'ArrowRight' ? 1 : -1), true)
+  choices.children[current].focus({preventScroll: true})
+}
+$('#angle').onclick = () => { overhead = !overhead; showView() }
+$('#enlarge').onclick = () => {
+  dialog.querySelector('img').src = $('#render').src
+  dialog.querySelector('img').alt = $('#render').alt
+  dialog.querySelector('p').textContent = projects[current].name + ' · 3D illustration'
+  dialog.showModal()
+}
+dialog.onclick = event => { if (event.target === dialog) dialog.close() }
+function updateNavigation() {
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === (location.hash || '#collection')) link.setAttribute('aria-current', 'location')
+    else link.removeAttribute('aria-current')
+  }
+}
+window.addEventListener('hashchange', updateNavigation)
+updateNavigation()
