@@ -65,13 +65,14 @@ const projects = [
     }
   },
   {
-    id: 'cosmos', name: 'Cosmos 36', keys: '36', layout: 'Split', controller: 'RP2040',
-    intro: 'My next split design pairs a left-hand dial with a 40 mm trackpad on the right. It’s still on the drawing board.',
+    id: 'cosmos', name: 'Cosmos 36', keys: '36', layout: 'Sculpted split', controller: 'RP2040',
+    intro: 'My next split keyboard has curved key wells and three keys under each thumb. Here’s a first look at the two cases.',
+    caption: 'The right case from the side. The three thumb keys follow an arc around the opening for a 40 mm trackpad.',
     design: 'https://ryanis.cool/cosmos/beta#cm:CnUKDxIFEJBBIBMSAiAAEgA4MQoPEgUQkE0gExICIAASADgdChcSBRCQWSATEgIgABIDELAvOAlAgPC8AgoSEgUQkGUgExICIAASAxCwOzgKChUSBRCQcSATEgIgABIAOB5AgIaKgAUYAEDohaCu8FVI3PCioAEKggEKFxITEMCAAkCAgJgCSMKZoJWQvAFQQzgICh0SFwiAgAQQQECb2obYGEjCmaCVkLwBUIYBMBdQOgoVEhAQQECAgCBI0JWA3ZD1A1ALUJ4CChQSEBBAQICA+AFI5pn8p5ALUFdQfxgCIgoIyAEQyAEYACAAQMuL/J/QMUitkdyNwZMGCmQKFxITEMCAAkCAgJgCSMKZnJWgvAFQQzgHChUSEBBAQICAIEjQlfzcoPUDUAtQnQIKFRIQEEBAgID4AUjmmYCsoAtQV1CAARgDIgoIyAEQyAEYACAAQMyL/J/QMUitkeCNsZMGEAIiBgjDARDDATgCaACCAQIEAg==',
     story: [
-      'I haven’t built Cosmos yet. I’m taking the Split Flat down to three rows of five keys and three thumb keys per hand. The aim is to move the pointer without reaching for a mouse.',
-      'I explored a trackball, a TrackPoint and a few trackpad shapes. The current wiring plan pairs a 40 mm Cirque trackpad with an EC11 encoder.',
-      'I plan to use one RP2040 in the right half. A 12-wire cable would carry the left matrix and encoder signals across. Thumb reach, encoder direction and the cable routing still need a physical test.'
+      'On the Split Flat I staggered the columns to follow the length of my fingers. For Cosmos I’m changing the height and angle of each row too. The switches sit in a shallow bowl, with the outer rows tilted toward my fingertips.',
+      'Each half has five columns of three keys and a separate arc of three thumb keys. The round opening on the right is for a Cirque trackpad, so I can move the pointer without reaching for a mouse.',
+      'These previews come from the case models. I haven’t built the board yet. I plan to handwire both halves to a single RP2040 on the right, with a 12-wire cable between them.'
     ],
     links: {
       'Early layout on GitHub': 'https://gist.github.com/mvaneijgen/e997847d594bb0e99f8a4f6d51d23349',
@@ -106,15 +107,15 @@ let overhead = false
 function showView() {
   const project = projects[current]
   $('#render').src = 'assets/' + project.id + (overhead ? '-top' : '') + '.webp'
-  $('#render').alt = project.name + (overhead ? ' from above' : ' in perspective') + (project.id === 'mini' ? ' with a walnut knob' : '') + ', 3D illustration'
+  const subject = project.design ? 'Cosmos 36 sculpted case halves with exposed switch openings' : project.name
+  $('#render').alt = subject + (overhead ? ' from above' : ' in perspective') + (project.id === 'mini' ? ' with a walnut knob' : '') + ', 3D illustration'
   $('#angle span').textContent = overhead ? 'Angled view' : 'Top view'
 }
 
 function showPhoto(wiring = false) {
   const project = projects[current]
-  const suffix = project.design ? 'top' : wiring ? 'wiring' : 'photo'
-  const caption = project.design ? 'Concept illustration. Hardware and wiring still to be tested.'
-    : wiring ? project.wiring : project.caption
+  const suffix = project.design ? 'side' : wiring ? 'wiring' : 'photo'
+  const caption = wiring ? project.wiring : project.caption
   $('#photo').src = `assets/${project.id}-${suffix}.webp`
   $('#photo').alt = caption
   $('#caption').textContent = caption
@@ -130,7 +131,7 @@ function select(index, fromPicker = false) {
   const p = projects[current]
   const repo = github + p.repo
   $('#build-photo').hidden = !!p.design
-  const status = p.design ? 'In design' : 'Built'
+  const status = p.design ? 'Coming soon' : 'Built'
   $('#counter').textContent = 'Keyboard ' + number(current + 1) + ' / ' + number(projects.length)
   $('#status').textContent = status
   $('#status').classList.toggle('planned', !!p.design)
@@ -142,10 +143,10 @@ function select(index, fromPicker = false) {
   $('#source').href = p.design || repo
   $('#source span').textContent = p.design ? 'Cosmos' : 'GitHub'
   $('#source svg').style.display = p.design ? 'none' : ''
-  $('#cta').textContent = p.design ? 'Design details' : 'Build details'
+  $('#cta').textContent = p.design ? 'Sneak peek' : 'Build details'
   showView()
 
-  $('#detail-label').textContent = p.design ? 'Design notes · Unbuilt' : 'Build notes · ' + (p.id === "mini" ? "9 keys + dial" : p.keys + " keys")
+  $('#detail-label').textContent = p.design ? 'Sneak peek · Coming soon' : 'Build notes · ' + (p.id === "mini" ? "9 keys + dial" : p.keys + " keys")
   $('#detail-heading').textContent = p.name
   $('#story').innerHTML = p.story.map(text => `<p>${text}</p>`).join('')
   const links = p.design ? { 'Cosmos design revision 5': p.design } :
@@ -155,8 +156,8 @@ function select(index, fromPicker = false) {
   showPhoto()
   const active = choices.children[current]
   for (const button of choices.children) button.setAttribute('aria-pressed', button === active)
+  choices.scrollLeft = active.offsetLeft - (choices.clientWidth - active.offsetWidth) / 2
   if (fromPicker) {
-    choices.scrollLeft = active.offsetLeft - (choices.clientWidth - active.offsetWidth) / 2
     const url = new URL(location.href)
     url.searchParams.set('board', p.id)
     url.hash = ''
@@ -169,7 +170,7 @@ function select(index, fromPicker = false) {
 projects.forEach((project, index) => {
   const button = document.createElement('button')
   button.innerHTML = `<img alt="" src="assets/${project.id}-top.webp"><span>${project.name}</span>`
-  if (project.design) button.insertAdjacentHTML('beforeend', '<small>In design</small>')
+  if (project.design) button.insertAdjacentHTML('beforeend', '<small>Coming soon</small>')
   button.onclick = () => select(index, true)
   choices.append(button)
 })
@@ -198,6 +199,7 @@ $('#build-photo').onclick = () => {
   enlarge($('#photo'), $('#caption').textContent)
 }
 $('#detail-photo').onclick = () => enlarge($('#photo'), $('#caption').textContent)
+$('#inspect-wiring').onclick = () => enlarge($('#inspect-wiring img'), $('.wiring-example figcaption').textContent)
 dialog.onclick = event => { if (event.target === dialog) dialog.close() }
 function updateNavigation() {
   for (const link of document.querySelectorAll('nav a')) {

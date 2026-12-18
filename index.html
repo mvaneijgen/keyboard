@@ -103,18 +103,43 @@
       <div>
         <div class="meta">Build process</div>
         <h2>How I build them</h2>
-        <p>Every keyboard starts with the same question. Which keys do I actually need under my fingers?</p>
+        <p>I handwire my keyboards. Flip the Split Flat over and you can follow the path from each switch to the controller.</p>
+        <figure class="wiring-example">
+          <button type="button" id="inspect-wiring" aria-label="Enlarge the Split Flat wiring photo" aria-haspopup="dialog">
+            <img src="assets/split-wiring.webp" width="2000" height="1999" loading="lazy" alt="Underside of both Split Flat halves with soldered diodes, colored column wires and two blue Pro Micro controllers">
+            <span class="circle"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <figcaption>Split Flat, seen from below. The bare diode legs form the rows. The colored wires connect the columns.</figcaption>
+        </figure>
       </div>
       <ol class="steps">
         <li><h3>Draw the layout</h3><p>I sketch the rows in Keyboard Layout Editor and check the spacing in KL3V. Moving a key is still cheap at this point. Once I’m happy, I export the layout data.</p></li>
         <li><h3>Print the plate</h3><p>I use Swill’s plate builder with MX cutouts and Cherry stabilizers, then take the DXF into Fusion. I leave a 1.4 mm lip for the switch clips on a 5 mm plate.</p><p>One 3.4 mm hole in my drawing came out at 2.8 mm. Now I test small holes on a scrap print first.</p></li>
-        <li><h3>Wire the matrix</h3><p>I clip the switches into the plate and solder a 1N4148 diode to each switch. The diode legs join into rows. Insulated wires run down the columns. Each row and column gets a pin on the Pro Micro.</p></li>
+        <li><h3>Handwire the matrix</h3><p>I clip the switches into the plate and solder a 1N4148 diode to each switch. I bend the legs across to the next diode and solder them together. Then I connect the other switch pins in columns with insulated wire.</p><p>Each half of the Split Flat takes ten controller pins for the matrix. Four scan the rows and six scan the columns.</p></li>
         <li><h3>Flash and test</h3><p>I match the pins and diode direction in QMK, then write the layers in <code>keymap.c</code>. After flashing the controller, I test every switch before closing the case.</p></li>
+        <li><h3>Print custom keycaps</h3><p>When I want to try a different key shape, I use <a class="inline-link" href="#keycaps">Riskable’s Keycap Playground</a>. I can adjust the curve under my fingertip and print a single cap to see how it feels.</p></li>
       </ol>
     </section>
     <section class="wrap section" id="tools">
-      <div><div class="meta">Tools</div><h2>On my workbench</h2><p>Wire strippers, a soldering iron, solder braid and a 3D printer handle the physical work. These are the browser tabs I keep coming back to.</p></div>
+      <div>
+        <div class="meta">Tools</div>
+        <h2>On my workbench</h2>
+        <p>Wire strippers, a soldering iron, solder braid and a 3D printer handle the physical work. These are the tools I use to design and program each board.</p>
+        <article id="keycaps" aria-labelledby="keycaps-title">
+          <div class="meta">Keycap design</div>
+          <h3 id="keycaps-title">Keycap Playground</h3>
+          <a class="author" href="https://github.com/riskable">By Riskable <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <p>This is my go-to tool for printing my own keycaps. I open <code>keycap_playground.scad</code> in OpenSCAD, pick a profile, adjust the dish and stem, then export an STL for my slicer.</p>
+          <p>For the legends, I can leave a cap blank, sink a letter into the surface or export the lettering separately for a second color.</p>
+          <div class="links">
+            <a href="https://github.com/riskable/keycap_playground">Get Keycap Playground</a>
+            <a href="https://www.youtube.com/watch?v=WDlRZMvisA4">Watch Riskable’s tutorial</a>
+            <a href="https://github.com/mvaneijgen/keycap_playground">My fork on GitHub</a>
+          </div>
+        </article>
+      </div>
       <div class="links tool-list">
+        <a href="https://openscad.org/">OpenSCAD <span>Keycap modeling</span></a>
         <a href="https://www.keyboard-layout-editor.com/">Keyboard Layout Editor <span>Layout</span></a>
         <a href="https://eswai.github.io/KL3V/kl3v.html">KL3V <span>3D preview</span></a>
         <a href="http://builder.swillkb.com/">Swill Plate Builder <span>Plate DXF</span></a>
@@ -152,7 +177,7 @@
   </main>
   <footer class="wrap">
     <maker-credit project="Keyboards" reason="I wanted to see how few keys I could get away with. That led me from printing switch plates and soldering diodes to writing my own QMK layouts."><a href="https://mvaneijgen.nl/">Mitchel van Eijgen</a></maker-credit>
-    <span>Version 1.1</span><a href="#collection">Back to top ↑</a>
+    <span>Version 1.2</span><a href="#collection">Back to top ↑</a>
   </footer>
   <dialog aria-labelledby="preview-title"><form method="dialog"><button class="circle" aria-label="Close preview"><svg><use href="#close"/></svg></button></form><img alt=""><p id="preview-title"></p></dialog>
 </body>
