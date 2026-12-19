@@ -38,6 +38,9 @@
   <script defer src="keycodes.js"></script>
   <script defer src="generator.js"></script>
   <script async src="https://mvaneijgen.nl/credits/maker-credit.js?v=2"></script>
+  <!-- work:schema -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://mvaneijgen.nl/keyboard/#app","name":"Handwired Keyboards","url":"https://mvaneijgen.nl/keyboard/","description":"Explore handwired mechanical keyboards, see the wiring and generate QMK combo definitions.","image":"https://mvaneijgen.nl/keyboard/share.jpg","inLanguage":"en","applicationCategory":"DeveloperApplication","operatingSystem":"Any","author":{"@type":"Person","name":"Mitchel van Eijgen","url":"https://mvaneijgen.nl/"},"isPartOf":{"@type":"CollectionPage","@id":"https://mvaneijgen.nl/work/"}}</script>
+  <!-- /work:schema -->
 </head>
 <body id="collection">
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -194,9 +197,19 @@
       </div>
     </section>
   </main>
+  <!-- work:guide -->
+  <details class="tool-guide">
+    <summary>How to use Handwired Keyboards</summary>
+    <p>Explore handwired mechanical keyboards, see the wiring and generate QMK combo definitions.</p>
+    <p>Choose a board to read its build notes. In the generator, combine J and K to send Escape, then copy the generated code into your QMK keymap.</p>
+    <h2>Can I use a custom keycode?</h2>
+    <p>The generator accepts basic QMK keycodes and their aliases. Add custom keycodes or advanced expressions in your firmware.</p>
+    <p><a href="https://text.mvaneijgen.nl/">Text</a> · <a href="https://foldform.mvaneijgen.nl/">Foldform</a> · <a href="https://mvaneijgen.nl/work/#keyboard">All projects</a></p>
+  </details>
+  <!-- /work:guide -->
   <footer class="wrap">
     <maker-credit project="Keyboards" reason="I wanted to see how few keys I could get away with. That led me from printing switch plates and soldering diodes to writing my own QMK layouts."><a href="https://mvaneijgen.nl/">Mitchel van Eijgen</a></maker-credit>
-    <span>Version 1.3</span><a href="#collection">Back to top ↑</a>
+    <span>Version 1.4</span><a href="#collection">Back to top ↑</a>
   </footer>
   <dialog aria-labelledby="preview-title"><form method="dialog"><button class="circle" aria-label="Close preview"><svg><use href="#close"/></svg></button></form><img alt=""><p id="preview-title"></p></dialog>
 </body>
