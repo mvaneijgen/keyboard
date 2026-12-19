@@ -18,7 +18,7 @@ Smoke test with J and K set to Escape, add a second combo, and reload. Check dup
 
 ## Hosting
 
-Publish the root of main with GitHub Pages. The intended domain is `keyboard.mvaneijgen.nl`. Point the Cloudflare CNAME `keyboard` to `mvaneijgen.github.io` and set the custom domain in Pages settings. GitHub stores this setting in a CNAME file for branch deployments.
+GitHub Pages publishes the root of `main` at [mvaneijgen.nl/keyboard/](https://mvaneijgen.nl/keyboard/). Keep the canonical URL, social metadata, share image and sitemap on this path until a custom domain serves the site over HTTPS.
 
 ## Credits
 
